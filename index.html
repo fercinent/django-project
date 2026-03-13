@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I'm Sorry, Devikaa ❤️</title>
+
+  <!-- Cute font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== Base styles ===== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top, #ffe6f0 0%, #ffd1dc 40%, #f7e6ff 100%);
+      overflow: hidden;
+      color: #2a1a2d;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* ===== Container ===== */
+    .card {
+      position: relative;
+      width: min(520px, 100%);
+      padding: 40px 32px;
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.12);
+      text-align: center;
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .headline {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: #4d1b4a;
+      line-height: 1.1;
+      margin-bottom: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    .message {
+      max-width: 520px;
+      margin: 0 auto 32px auto;
+      font-size: clamp(1rem, 2.1vw, 1.1rem);
+      line-height: 1.6;
+      color: #4a2d42;
+      opacity: 0.95;
+    }
+
+    .controls {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 14px 22px;
+      border-radius: 999px;
+      min-width: 140px;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+      box-shadow: 0 10px 30px rgba(122, 42, 96, 0.18);
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0.03em;
+      user-select: none;
+      color: #ffffff;
+      background: linear-gradient(140deg, #ff6fcf, #ff90c8, #ffb7e4);
+      background-size: 220% 220%;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 40px rgba(122, 42, 96, 0.26);
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.65));
+      animation: glow 2.5s ease-in-out infinite;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 6px 20px rgba(122, 42, 96, 0.18);
+    }
+
+    .btn--no {
+      background: linear-gradient(140deg, #fcb6c2, #efa6f5, #d8b5ff);
+    }
+
+    @keyframes glow {
+      0%, 100% {
+        filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.65));
+      }
+      50% {
+        filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.9));
+      }
+    }
+
+    /* ===== Heart animations ===== */
+    .heart {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: linear-gradient(45deg, #ff6fcf, #fd4d9a);
+      transform: rotate(-45deg);
+      border-radius: 18px 18px 0 0;
+      filter: drop-shadow(0 0 10px rgba(255, 105, 175, 0.75));
+      pointer-events: none;
+      animation: floatUp linear forwards;
+      opacity: 0;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: inherit;
+      border-radius: 50%;
+      top: -9px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 9px;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 0;
+        transform: translateY(0) rotate(-45deg) scale(0.8);
+      }
+      10% {
+        opacity: 1;
+        transform: translateY(-18px) rotate(-45deg) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-180px) rotate(-45deg) scale(1.1);
+      }
+    }
+
+    /* ===== Modal ===== */
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 210ms ease;
+      z-index: 100;
+    }
+
+    .modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal__content {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 28px;
+      padding: 28px 28px 22px;
+      width: min(420px, 92%);
+      box-shadow: 0 20px 45px rgba(50, 0, 80, 0.2);
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .modal__title {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.2rem;
+      color: #7b2e6e;
+      margin-bottom: 14px;
+    }
+
+    .modal__text {
+      font-size: 1.05rem;
+      color: #4b2f4b;
+      opacity: 0.9;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .modal__close {
+      background: linear-gradient(140deg, #ff95d0, #ff73b3);
+      border-radius: 999px;
+      padding: 10px 18px;
+      border: none;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+
+    .modal__close:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(255, 115, 179, 0.35);
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 32px 24px;
+      }
+
+      .controls {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        min-width: unset;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card" aria-label="Apology card">
+    <h1 class="headline">Devikaa, I'm really sorry ❤️</h1>
+    <p class="message">
+      7 dhivasam aayi minditu, ninak ennodu ithrem nalu mindadu irrikan pattuleee manasilaayiii ennik. ninak enne vendekilum ennik nine vendee sarulla pootee, njan ennodu thanne shemichu.<br />
+      
+      Will you please forgive me?
+    </p>
+
+    <div class="controls">
+      <button id="noBtn" class="btn btn--no" type="button">NO 🙈</button>
+      <button id="yesBtn" class="btn" type="button">YES 💖</button>
+    </div>
+  </div>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal__content">
+      <h2 class="modal__title">thaaaaaankuuuu   kanmaniiii 💕</h2>
+      <p class="modal__text">
+         kathirunthal ethir path irunthal oru nimishavum varshamadiiii 💕.
+      </p>
+      <button id="closeModal" class="modal__close" type="button">Close</button>
+    </div>
+  </div>
+
+  <script>
+    /* ====================== Floating hearts background ====================== */
+    const heartSettings = {
+      minSize: 12,
+      maxSize: 26,
+      spawnInterval: 420,
+      duration: 3400,
+      maxHearts: 28,
+    };
+
+    function randomBetween(min, max) {
+      return min + Math.random() * (max - min);
+    }
+
+    function createFloatingHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+
+      const size = randomBetween(heartSettings.minSize, heartSettings.maxSize);
+      heart.style.width = `${size}px`;
+      heart.style.height = `${size}px`;
+
+      const scale = randomBetween(0.82, 1.18);
+      heart.style.transform = `rotate(-45deg) scale(${scale})`;
+
+      const startX = randomBetween(10, window.innerWidth - 10);
+      heart.style.left = `${startX}px`;
+      heart.style.bottom = '-36px';
+
+      const duration = randomBetween(heartSettings.duration * 0.72, heartSettings.duration);
+      heart.style.animationDuration = `${duration}ms`;
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, duration + 200);
+    }
+
+    let heartInterval = setInterval(() => {
+      if (document.querySelectorAll('.heart').length < heartSettings.maxHearts) {
+        createFloatingHeart();
+      }
+    }, heartSettings.spawnInterval);
+
+    window.addEventListener('resize', () => {
+      // Keep hearts spawning within viewport bounds after resize
+    });
+
+    /* ====================== Yes/No button behavior ====================== */
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const modal = document.getElementById('modal');
+    const closeModalBtn = document.getElementById('closeModal');
+
+    function popHearts(count) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          createFloatingHeart();
+        }, i * 80);
+      }
+    }
+
+    yesBtn.addEventListener('click', () => {
+      modal.setAttribute('aria-hidden', 'false');
+      modal.classList.add('open');
+      popHearts(22);
+    });
+
+    function closeModal() {
+      modal.setAttribute('aria-hidden', 'true');
+      modal.classList.remove('open');
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    /* ===== NO button is impossible to click (stays near the card) ===== */
+    function moveNoButtonRandomly() {
+      const padding = 16;
+      const buttonRect = noBtn.getBoundingClientRect();
+      const cardRect = document.querySelector('.card').getBoundingClientRect();
+
+      const maxX = cardRect.width - buttonRect.width - padding;
+      const maxY = cardRect.height - buttonRect.height - padding;
+
+      const randomX = randomBetween(padding, Math.max(padding, maxX));
+      const randomY = randomBetween(padding, Math.max(padding, maxY));
+
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = `${randomX}px`;
+      noBtn.style.top = `${randomY}px`;
+      noBtn.style.transition = 'transform 180ms ease, left 180ms ease, top 180ms ease';
+    }
+
+    function isMouseNearNoButton(event) {
+      const rect = noBtn.getBoundingClientRect();
+      const padding = 72;
+      const x = event.clientX;
+      const y = event.clientY;
+      return (
+        x > rect.left - padding &&
+        x < rect.right + padding &&
+        y > rect.top - padding &&
+        y < rect.bottom + padding
+      );
+    }
+
+    let lastMoveAt = 0;
+
+    document.addEventListener('mousemove', (event) => {
+      const now = Date.now();
+      if (now - lastMoveAt < 120) return;
+      lastMoveAt = now;
+
+      if (isMouseNearNoButton(event)) {
+        moveNoButtonRandomly();
+      }
+    });
+
+    noBtn.addEventListener('mouseenter', moveNoButtonRandomly);
+    noBtn.addEventListener('click', (event) => {
+      event.preventDefault();
+      moveNoButtonRandomly();
+    });
+  </script>
+</body>
+</html>
